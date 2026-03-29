@@ -1,0 +1,56 @@
+---
+layout: default
+title: About
+---
+
+<div class="page-wrapper">
+  <main class="main-content">
+    <div class="page-content">
+      <h1>About</h1>
+
+      <div class="post-content">
+        <p>
+          Hello! I am Umang, a research scholar specialising in <strong>Quantum Computing</strong>.
+          This blog is where I share my research notes, ideas, paper summaries, and experiments
+          as I explore the frontiers of quantum information science.
+        </p>
+
+        <h2>Research Interests</h2>
+        <ul>
+          <li>Quantum algorithms and complexity theory</li>
+          <li>Quantum error correction</li>
+          <li>Variational quantum eigensolvers (VQE)</li>
+          <li>Quantum machine learning</li>
+          <li>Near-term quantum hardware (NISQ devices)</li>
+        </ul>
+
+        <h2>Education</h2>
+        <p>
+          <!-- Add your institution and degree details here -->
+          Research Scholar, [Your Institution Name]<br>
+          M.Sc. / B.Tech in [Your Subject], [Year]
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          You can reach me via the <a href="/contact.html">contact page</a> or find me on
+          <a href="https://github.com/" target="_blank">GitHub</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="sidebar-widget">
+      <h3>Recent Posts</h3>
+      <ul>
+        {% for post in site.posts limit:5 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title | truncate: 45 }}</a>
+          <span class="post-date">{{ post.date | date: "%b %Y" }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+</div>

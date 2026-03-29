@@ -1,0 +1,100 @@
+---
+layout: default
+title: Home
+---
+
+<div class="page-wrapper">
+  <main class="main-content">
+    <div class="section-rule">
+      <h2>Latest Posts</h2>
+    </div>
+
+    <ul class="post-list">
+      {% for post in site.posts %}
+      <li class="post-card">
+        <div class="post-meta">
+          <time>{{ post.date | date: "%B %d, %Y" }}</time>
+          {% if post.category %}
+          <span class="category-tag">{{ post.category }}</span>
+          {% endif %}
+        </div>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p class="excerpt">
+          {{ post.excerpt | strip_html | truncate: 200 }}
+        </p>
+        <a class="read-more" href="{{ post.url | relative_url }}">Continue reading</a>
+      </li>
+      {% endfor %}
+    </ul>
+
+    {% if paginator.total_pages > 1 %}
+    <div class="pagination">
+      <div>
+        {% if paginator.previous_page %}
+        <a href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer</a>
+        {% endif %}
+      </div>
+      <span>Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+      <div>
+        {% if paginator.next_page %}
+        <a href="{{ paginator.next_page_path | relative_url }}">Older &rarr;</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </main>
+
+  <aside class="sidebar">
+    <div class="sidebar-widget">
+      <h3>Recent Posts</h3>
+      <ul>
+        {% for post in site.posts limit:5 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title | truncate: 45 }}
+          </a>
+          <span class="post-date">{{ post.date | date: "%b %Y" }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="sidebar-widget">
+      <h3>Categories</h3>
+      <ul>
+        {% assign categories = site.posts | map: 'category' | compact | uniq | sort %}
+        {% for cat in categories %}
+        {% assign count = site.posts | where: 'category', cat | size %}
+        <li>
+          <a href="#">
+            {{ cat }}
+            <span>{{ count }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="sidebar-widget">
+      <h3>Archive</h3>
+      <ul>
+        {% assign postsByYear = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+        {% for year in postsByYear %}
+        <li>
+          <a href="#">
+            {{ year.name }}
+            <span>{{ year.items | size }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="sidebar-widget">
+      <h3>About</h3>
+      <p style="font-size:0.88rem; color: var(--ink-2); line-height:1.65;">
+        Research scholar working on Quantum Computing. This blog documents experiments, papers, and ideas from the lab.
+      </p>
+    </div>
+  </aside>
+</div>

@@ -1,0 +1,46 @@
+---
+layout: default
+title: Contact
+---
+
+<div class="page-wrapper">
+  <main class="main-content">
+    <div class="page-content">
+      <h1>Contact</h1>
+
+      <div class="post-content">
+        <p>
+          Have a question about my research, want to collaborate, or just want to discuss
+          quantum computing? Feel free to reach out.
+        </p>
+
+        <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <input type="text" name="subject" placeholder="Subject">
+          <textarea name="message" placeholder="Your message..." required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+
+        <p style="margin-top:1.5rem; font-size:0.88rem; color:var(--ink-3);">
+          <em>Note: Replace <code>YOUR_FORM_ID</code> in contact.html with your free
+          <a href="https://formspree.io" target="_blank">Formspree</a> form ID to activate the contact form.</em>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="sidebar-widget">
+      <h3>Recent Posts</h3>
+      <ul>
+        {% for post in site.posts limit:5 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title | truncate: 45 }}</a>
+          <span class="post-date">{{ post.date | date: "%b %Y" }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+</div>
